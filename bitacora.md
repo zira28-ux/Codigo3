@@ -35,3 +35,4 @@
   - **Pruebas:** 2 pruebas automatizadas aprobadas; incluyen 10 casos funcionales y registro de las 10 partidas recientes. La interfaz se abrió y se revisó en el navegador.
   - **Pendiente externo:** Subir evidencia visual/video al repo, confirmar publicación Streamlit, ensayar la demo dos veces y completar la entrega Moodle. El acceso de Edge a archivos locales está desactivado, por lo que no se verificó la carga de captura desde el navegador; la cobertura S3 sí pasó con AppTest.
   - **Siguiente paso:** Crear el historial real a partir de hoy y revisar con el docente el acceso privado, los requisitos de colaboración y la entrega final.
+  - **Publicación:** Se redeplegó `main` (`app.py`) en Streamlit Community Cloud con la URL `https://gamesense-338-yoali.streamlit.app`; se comprobó el flujo S1 de registro/análisis y el flujo S2 de consulta/resumen.

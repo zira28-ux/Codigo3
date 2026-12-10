@@ -14,7 +14,7 @@ Revisión local realizada el 10 de diciembre de 2026 con la guía detallada del 
 | Explicar limitaciones y plan alternativo | Sección Limitaciones de `README.md`; la evidencia visual/video debe agregarse por el equipo | Parcial |
 | Mantener repositorio privado con acceso del docente | El repositorio `zira28-ux/Codigo3` se observó público al revisar | Pendiente en configuración de GitHub |
 | Mostrar historial de contribuciones durante al menos tres días | El remoto estaba vacío y el checkout no tenía historial Git | Pendiente; no se puede reconstruir retrospectivamente |
-| Publicar y verificar el enlace de Streamlit Cloud | La URL registrada `https://gamesense-338-yoali.streamlit.app` respondió HTTP 404 el 10 de diciembre de 2026 | Pendiente: publicar o reparar el despliegue |
+| Publicar y verificar el enlace de Streamlit Cloud | Se redeplegó `main` (`app.py`) en `https://gamesense-338-yoali.streamlit.app`; el 10 de diciembre de 2026 la interfaz pública abrió y S1/S2 dieron resultados funcionales | Cumple para app publicada; falta comprobar carga S3 desde navegador |
 | Ensayar dos veces la demostración de máximo cinco minutos | No existe evidencia de los ensayos en este entorno | Pendiente del equipo |
 | Entregar el enlace en Moodle | No se registró la entrega | Pendiente del equipo |
 | No publicar secretos | Revisión del contenido rastreado sin claves conocidas; secretos locales están excluidos por `.gitignore` | Cumple con la revisión local |
@@ -28,7 +28,8 @@ Revisión local realizada el 10 de diciembre de 2026 con la guía detallada del 
 - La carga de archivo S3 desde el diálogo visible del navegador no se verificó: Edge bloqueó el acceso a archivos locales para la extensión. La carga se cubrió con AppTest, incluidos los errores de imagen.
 - El servidor local iniciado desde el clon y su entorno nuevo usa `http://127.0.0.1:8771` y se deja activo para revisión.
 - La prueba web al enlace previamente anotado de Streamlit Cloud devolvió HTTP 404.
+- Después se redeplegó la rama `main`, seleccionando el repositorio `zira28-ux/Codigo3`, y se verificó en la URL pública el registro/análisis S1 y la consulta con resumen S2.
 
 ## Cierre requerido antes de afirmar cumplimiento total
 
-El código y la ejecución local están verificados. Para declarar cumplidos todos los puntos de entrega todavía se requiere que el equipo configure acceso privado y del docente, genere historial real de contribuciones, confirme el despliegue, agregue evidencia visual/video, ensaye la demo y entregue el enlace en Moodle. La bitácora previa no prueba por sí sola que esos commits históricos existan.
+El código y la ejecución local y pública están verificados para S1 y S2. Para declarar cumplidos todos los puntos de entrega todavía se requiere que el equipo configure acceso privado y del docente, genere historial real de contribuciones, complete una prueba de carga visual S3 en navegador, agregue evidencia visual/video, ensaye la demo y entregue el enlace en Moodle. La bitácora previa no prueba por sí sola que esos commits históricos existan.

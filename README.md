@@ -58,7 +58,7 @@ Abre `http://localhost:8501`. En la pestaña S1 se pueden registrar hasta 10 par
 ## Enlaces
 
 - **Repositorio:** [zira28-ux/Codigo3](https://github.com/zira28-ux/Codigo3)
-- **App publicada:** El enlace registrado anteriormente ([gamesense-338-yoali.streamlit.app](https://gamesense-338-yoali.streamlit.app)) responde **404** al verificarlo el 10 de diciembre de 2026. Es necesario publicar o reparar el despliegue antes de entregar un enlace funcional.
+- **App publicada:** [gamesense-338-yoali.streamlit.app](https://gamesense-338-yoali.streamlit.app). El 10 de diciembre de 2026 se redeplegó desde `main` (`app.py`) y se comprobó en navegador que abre, registra y analiza una partida S1, y clasifica una consulta S2 con resumen de sesión. La carga visual S3 está cubierta con AppTest; no se completó una carga desde el selector del navegador.
 
 ## Pruebas
 
@@ -96,7 +96,7 @@ python -m unittest discover -s tests -v
 
 ## Pendientes de entrega que dependen de cuentas o evidencia del equipo
 
-- La guía pide un repositorio privado con acceso del docente, commits de todos en al menos tres días, una app publicada verificada, dos ensayos de demo de máximo cinco minutos, evidencia visual o video dentro del repo y registro de entrega en Moodle. El repositorio conectado estaba vacío y público cuando se revisó; este trabajo no puede reconstruir un historial anterior ni registrar el trabajo en Moodle por el equipo. Verifiquen la privacidad y el acceso docente en GitHub, y completen los ensayos y la entrega.
+- La guía pide un repositorio privado con acceso del docente, commits de todos en al menos tres días, dos ensayos de demo de máximo cinco minutos, evidencia visual o video dentro del repo y registro de entrega en Moodle. El repositorio conectado estaba vacío y público cuando se revisó; este trabajo no puede reconstruir un historial anterior ni registrar el trabajo en Moodle por el equipo. Verifiquen la privacidad y el acceso docente en GitHub, y completen los ensayos, la evidencia y la entrega.
 
 ## Revisión frente a la guía
 
