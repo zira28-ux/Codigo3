@@ -1,0 +1,4 @@
+pantalla,descripcion,patron_detectado,accion_recomendada
+victoria_booyah,Pantalla de victoria o primer lugar (Booyah / Winner) con tonos dorados y amarillos brillantes.,Relajacion excesiva en partidas siguientes o descuido de rotacion inicial.,Registrar estadisticas como referencia positiva y replicar ruta de caida.
+eliminacion_derrota,Pantalla de eliminacion temprana o derrota con alertas rojas y resumen de baja recibida.,Caida en zonas de alto riesgo sin cobertura o enfrentamiento en desventaja.,Revisar tiempo de supervivencia y ajustar zona de aterrizaje a puntos seguros.
+inventario_loot,"Interfaz de mochila, equipamiento, armas y botiquines con fondos oscuros y tonos azul/cian.",Falta de espacio para municion o escasez de curaciones antes de zona final.,"Equilibrar capacidad de mochila: priorizar 3 botiquines, paredes/humo y municion principal."

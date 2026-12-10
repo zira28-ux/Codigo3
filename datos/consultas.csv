@@ -1,0 +1,95 @@
+consulta,intencion
+como me fue en mis ultimas diez partidas,analizar_rendimiento
+que diferencias hay entre mis mejores y peores partidas,analizar_rendimiento
+cual es mi promedio de eliminaciones por partida,analizar_rendimiento
+por que estoy bajando de posicion en clasificatoria,analizar_rendimiento
+analiza mis estadisticas recientes de dano y bajas,analizar_rendimiento
+en que mapa tengo mejor porcentaje de supervivencia,analizar_rendimiento
+estoy mejorando mi precision de disparo esta semana,analizar_rendimiento
+resumen de mi rendimiento en las partidas de hoy,analizar_rendimiento
+cuantas partidas gane frente a las que perdi rapido,analizar_rendimiento
+dime si mi tiempo de supervivencia es bueno,analizar_rendimiento
+compara mis partidas donde quede en top 3,analizar_rendimiento
+por que hago mucho dano pero pocas eliminaciones,analizar_rendimiento
+evalua mi desempeno general en el historial,analizar_rendimiento
+que tan constante es mi nivel de juego,analizar_rendimiento
+muestra mis estadisticas principales como jugador,analizar_rendimiento
+cual fue mi mejor racha de bajas en el registro,analizar_rendimiento
+en que momento de la partida suelo morir mas,analizar_rendimiento
+analiza si mi estilo de juego es agresivo o pasivo,analizar_rendimiento
+como va mi relacion entre dano y eliminaciones,analizar_rendimiento
+revisa mis datos y dime en que nivel estoy,analizar_rendimiento
+quiero ver el diagnostico de mis ultimos juegos,analizar_rendimiento
+que tanto influye mi precision en ganar partidas,analizar_rendimiento
+dame un reporte detallado de mi historial,analizar_rendimiento
+por que pierdo tantos puntos en los primeros minutos,analizar_rendimiento
+cual es mi mapa mas fuerte segun los numeros,analizar_rendimiento
+cual es mi mapa mas debil segun mis estadisticas,analizar_rendimiento
+estoy listo para subir de rango con estos numeros,analizar_rendimiento
+que dicen mis estadisticas sobre mi punteria,analizar_rendimiento
+analiza las partidas donde quede eliminado rapido,analizar_rendimiento
+compara mi dano promedio con partidas ganadas,analizar_rendimiento
+necesito saber como rindo en partidas largas,analizar_rendimiento
+evalua mis metricas actuales de juego,analizar_rendimiento
+que debo mejorar para sobrevivir mas tiempo,recomendacion_tactica
+dame consejos para ganar mas enfrentamientos cercanos,recomendacion_tactica
+como evito que me eliminen al caer del avion,recomendacion_tactica
+que estrategia me recomiendas para cerrar zona final,recomendacion_tactica
+como puedo subir mi precision de disparo,recomendacion_tactica
+que hago si caigo en una zona muy concurrida,recomendacion_tactica
+recomiendame una tactica para llegar al top 3,recomendacion_tactica
+como administro mejor mi inventario y curaciones,recomendacion_tactica
+que armas me convienen para media distancia,recomendacion_tactica
+consejos para rotar rapido cuando cierra el mapa,recomendacion_tactica
+como mejoro mi posicionamiento en combates,recomendacion_tactica
+que cambios hago si tengo muchas muertes tempranas,recomendacion_tactica
+ayudame a planear mi caida en bermuda,recomendacion_tactica
+como aseguro mas bajas sin arriesgar la partida,recomendacion_tactica
+dame tips para mejorar mi tiempo de reaccion,recomendacion_tactica
+que rutina de entrenamiento me recomiendas,recomendacion_tactica
+como juego mejor cuando me quedo sin cobertura,recomendacion_tactica
+estrategia para jugar mas inteligente y menos impulsivo,recomendacion_tactica
+que debo priorizar al principio de la partida,recomendacion_tactica
+como evito quedar atrapado fuera de la zona segura,recomendacion_tactica
+consejos para rematar enemigos a larga distancia,recomendacion_tactica
+como aprovecho mejor el terreno alto en batalla,recomendacion_tactica
+que ajuste tactico necesito para subir de nivel,recomendacion_tactica
+recomiendame como lootear mas rapido al inicio,recomendacion_tactica
+como mantener la calma en el ultimo circulo,recomendacion_tactica
+dame recomendaciones basadas en mis errores comunes,recomendacion_tactica
+que hago para convertir dano en eliminaciones reales,recomendacion_tactica
+como elegir mejor el momento de atacar,recomendacion_tactica
+tips para mejorar mi movimiento en duelos uno contra uno,recomendacion_tactica
+que estrategia funciona mejor en purgatorio,recomendacion_tactica
+como reduzco mis errores al inicio de cada partida,recomendacion_tactica
+quiero consejos practicos para ganar mi siguiente partida,recomendacion_tactica
+que muestra esta captura de pantalla de mi partida,consulta_pantalla_hud
+analiza la imagen de resultados que acabo de subir,consulta_pantalla_hud
+reconoce si esta foto es de victoria o derrota,consulta_pantalla_hud
+revisa mi captura de inventario y equipamiento,consulta_pantalla_hud
+identifica el tipo de pantalla en la captura,consulta_pantalla_hud
+que informacion visual tiene esta imagen del juego,consulta_pantalla_hud
+clasifica la captura de pantalla de mi resumen final,consulta_pantalla_hud
+dime si la captura corresponde a un booyah,consulta_pantalla_hud
+analiza el hud de mi mochila en esta foto,consulta_pantalla_hud
+detecta que paso en esta captura de eliminacion,consulta_pantalla_hud
+puedes leer el estado de mi partida en esta imagen,consulta_pantalla_hud
+que tipo de escena aparece en la captura subida,consulta_pantalla_hud
+verifica si esta imagen es de pantalla de derrota,consulta_pantalla_hud
+procesa la fotografia de mi pantalla de juego,consulta_pantalla_hud
+observa la captura y dime que estado representa,consulta_pantalla_hud
+analiza visualmente la pantalla final del encuentro,consulta_pantalla_hud
+identifica si la captura muestra loot e inventario,consulta_pantalla_hud
+que significa la pantalla que te comparti en imagen,consulta_pantalla_hud
+clasifica esta captura dentro de las categorias del juego,consulta_pantalla_hud
+revisa la imagen de mi resultado en clasificatoria,consulta_pantalla_hud
+dime que ves en la captura de pantalla del telefono,consulta_pantalla_hud
+interpreta la pantalla de victoria que subi,consulta_pantalla_hud
+checa esta imagen de cuando me eliminaron,consulta_pantalla_hud
+analiza los colores y elementos de esta captura,consulta_pantalla_hud
+es una captura de victoria o de mochila,consulta_pantalla_hud
+reconoce la interfaz del juego en esta foto,consulta_pantalla_hud
+evalua la captura de pantalla de mi ultima ronda,consulta_pantalla_hud
+que categoria visual tiene esta imagen del videojuego,consulta_pantalla_hud
+procesa la captura para saber el desenlace,consulta_pantalla_hud
+identifica la pantalla del juego en el archivo subido,consulta_pantalla_hud
