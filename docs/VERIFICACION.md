@@ -1,0 +1,33 @@
+# Verificación de la actividad — GameSense
+
+Revisión local realizada el 10 de diciembre de 2026 con la guía detallada del Proyecto Integrador y las instrucciones de la actividad del aula.
+
+## Requisitos contrastados
+
+| Requisito | Evidencia local | Estado |
+|---|---|---|
+| Elegir uno de los cuatro proyectos y definir problema, usuario y MVP | GameSense, problema, usuario objetivo y alcance descritos en `README.md` | Cumple |
+| Documentar datos y procedencia | `datos/README_datos.md` y diccionario en `README.md`; fuentes simuladas identificadas | Cumple con limitación documentada |
+| Probar los submódulos S1, S2 y S3 | `datos/pruebas.csv`, `tests/test_app_matrix.py`; 10/10 casos aprobados en AppTest | Cumple localmente |
+| Ejecutar desde una instalación local | `requirements.txt`, `INSTRUCCIONES.md`; Streamlit 1.68.0 se ejecutó en `http://127.0.0.1:8765` | Cumple localmente |
+| Manejar entradas inválidas y errores | casos de consulta vacía, rangos inválidos e imagen dañada en la matriz | Cumple localmente |
+| Explicar limitaciones y plan alternativo | Sección Limitaciones de `README.md`; la evidencia visual/video debe agregarse por el equipo | Parcial |
+| Mantener repositorio privado con acceso del docente | El repositorio `zira28-ux/Codigo3` se observó público al revisar | Pendiente en configuración de GitHub |
+| Mostrar historial de contribuciones durante al menos tres días | El remoto estaba vacío y el checkout no tenía historial Git | Pendiente; no se puede reconstruir retrospectivamente |
+| Publicar y verificar el enlace de Streamlit Cloud | El README conserva la URL registrada, pero no se confirmó que la versión actual esté publicada | Pendiente de verificación |
+| Ensayar dos veces la demostración de máximo cinco minutos | No existe evidencia de los ensayos en este entorno | Pendiente del equipo |
+| Entregar el enlace en Moodle | No se registró la entrega | Pendiente del equipo |
+| No publicar secretos | Revisión del contenido rastreado sin claves conocidas; secretos locales están excluidos por `.gitignore` | Cumple con la revisión local |
+
+## Pruebas locales
+
+- `python -m unittest discover -s tests -v`: 2 pruebas aprobadas.
+- Dentro de la matriz: 10 casos funcionales (S1/S2/S3), incluyendo valores límite y archivo de imagen dañado.
+- Se comprobó que la sesión conserva como máximo las 10 partidas más recientes y que S2 usa esos datos en su resumen.
+- La interfaz se abrió en Edge; se comprobó el registro/diagnóstico de una partida y el resumen S2 personalizado.
+- La carga de archivo S3 desde el diálogo visible del navegador no se verificó: Edge bloqueó el acceso a archivos locales para la extensión. La carga se cubrió con AppTest, incluidos los errores de imagen.
+- El servidor local usa `http://127.0.0.1:8765` y se deja activo para revisión.
+
+## Cierre requerido antes de afirmar cumplimiento total
+
+El código y la ejecución local están verificados. Para declarar cumplidos todos los puntos de entrega todavía se requiere que el equipo configure acceso privado y del docente, genere historial real de contribuciones, confirme el despliegue, agregue evidencia visual/video, ensaye la demo y entregue el enlace en Moodle. La bitácora previa no prueba por sí sola que esos commits históricos existan.
