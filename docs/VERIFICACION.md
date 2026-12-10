@@ -16,13 +16,14 @@ Revisión local realizada el 10 de diciembre de 2026 con la guía detallada del 
 | Mantener repositorio privado con acceso del docente | El repositorio `zira28-ux/Codigo3` se observó público al revisar | Pendiente en configuración de GitHub |
 | Mostrar historial de contribuciones durante al menos tres días | El remoto estaba vacío y el checkout no tenía historial Git | Pendiente; no se puede reconstruir retrospectivamente |
 | Publicar y verificar el enlace de Streamlit Cloud | Se redeplegó `main` (`app.py`) en `https://gamesense-338-yoali.streamlit.app`; el 10 de diciembre de 2026 la interfaz pública abrió y S1/S2 dieron resultados funcionales | Cumple para app publicada; falta comprobar carga S3 desde navegador |
-| Ensayar dos veces la demostración de máximo cinco minutos | No existe evidencia de los ensayos en este entorno | Pendiente del equipo |
+| Ensayar dos veces la demostración de máximo cinco minutos | Guion cronometrado y registro vacío en `docs/guion-demo.md`; no hay evidencia de ensayos reales | Pendiente del equipo |
 | Entregar el enlace en Moodle | No se registró la entrega | Pendiente del equipo |
 | No publicar secretos | Revisión del contenido rastreado sin claves conocidas; secretos locales están excluidos por `.gitignore` | Cumple con la revisión local |
 
 ## Pruebas locales
 
-- Desde el entorno virtual de validación: `python -m unittest discover -s tests -v`; 3 pruebas aprobadas, 10/10 casos de flujo y 30/30 imágenes S3 de validación apartada.
+- Desde el entorno virtual de validación: `python -m unittest discover -s tests -v`; 4 pruebas aprobadas, 10/10 casos de flujo y 30/30 imágenes S3 de validación apartada.
+- El flujo de demo de cinco minutos también pasa con una partida S1, una pregunta S2 y una captura S3 que no aparecen en los conjuntos de referencia/entrenamiento.
 - Se separaron 30 imágenes de referencia y 10 de validación por clase (75/25); el test confirma que las referencias no incluyen el conjunto apartado.
 - Dentro de la matriz: 10 casos funcionales (S1/S2/S3), incluyendo valores límite y archivo de imagen dañado.
 - Se comprobó que la sesión conserva como máximo las 10 partidas más recientes y que S2 usa esos datos en su resumen.

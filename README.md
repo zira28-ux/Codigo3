@@ -63,7 +63,7 @@ Abre `http://localhost:8501`. En la pestaña S1 se pueden registrar hasta 10 par
 
 ## Pruebas
 
-La matriz completa está en `datos/pruebas.csv`. Los 10 casos se ejecutaron en local con Streamlit `AppTest`; se comprobaron las salidas S1/S2/S3 según aplicaban, el aviso ante pregunta vacía, la validación de métricas fuera de rango y el error controlado ante una imagen dañada. Resultado: **10 de 10 casos aprobados**. Una prueba adicional usó 30 mockups apartados de validación S3 y clasificó correctamente **30 de 30**. También se comprobó que el registro conserve las 10 partidas más recientes y que S2 genere un resumen a partir de ellas.
+La matriz completa está en `datos/pruebas.csv`. La suite local tiene **4 pruebas automatizadas**; los 10 casos se ejecutaron con Streamlit `AppTest` y cubren S1/S2/S3 según aplican, pregunta vacía, métricas inválidas e imagen dañada: **10 de 10 casos aprobados**. Además, S3 clasificó correctamente **30 de 30** mockups apartados de validación, y el recorrido de demo pasa con una partida, pregunta e imagen no vistas. También se comprobó que el registro conserve las 10 partidas más recientes y que S2 genere un resumen a partir de ellas.
 
 Para volver a correr la suite automatizada después de instalar las dependencias:
 
@@ -83,6 +83,10 @@ python -m unittest discover -s tests -v
 | 8 | Sorpresa | Mucho daño, eliminación antes del Top 5 y consulta táctica combinada | `requiere_ajuste_tactico`, `recomendacion_tactica`, `inventario_loot` | Mismos resultados; sin excepción | Sí |
 | 9 | Normal | Métricas nuevas, pregunta de análisis y captura de victoria | `alto_rendimiento`, `analizar_rendimiento`, `victoria_booyah` | Mismos resultados; sin excepción | Sí |
 | 10 | Sorpresa | Zona concurrida, métricas nuevas y captura de inventario | `requiere_ajuste_tactico`, `recomendacion_tactica`, `inventario_loot` | Mismos resultados; sin excepción | Sí |
+
+## Guion de demostración
+
+El recorrido cronometrado de cinco minutos usa entradas S1 y S2 que no aparecen en sus conjuntos y una imagen S3 del holdout. El guion y el registro para anotar los dos ensayos reales están en [docs/guion-demo.md](docs/guion-demo.md); las casillas de ensayo siguen pendientes.
 
 ## Limitaciones
 
