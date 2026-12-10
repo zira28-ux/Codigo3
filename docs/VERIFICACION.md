@@ -9,7 +9,7 @@ Revisión local realizada el 10 de diciembre de 2026 con la guía detallada del 
 | Elegir uno de los cuatro proyectos y definir problema, usuario y MVP | GameSense, problema, usuario objetivo y alcance descritos en `README.md` | Cumple |
 | Documentar datos y procedencia | `datos/README_datos.md` y diccionario en `README.md`; fuentes simuladas identificadas | Cumple con limitación documentada |
 | Probar los submódulos S1, S2 y S3 | `datos/pruebas.csv`, `tests/test_app_matrix.py`; 10/10 casos aprobados en AppTest | Cumple localmente |
-| Ejecutar desde una instalación local | `requirements.txt`, `INSTRUCCIONES.md`; Streamlit 1.68.0 se ejecutó en `http://127.0.0.1:8765` | Cumple localmente |
+| Ejecutar desde un clon limpio | Se clonó `codex/verificacion-guia` (commit `4b1ccec`), se creó un entorno virtual nuevo, se instaló `requirements.txt` desde PyPI y se ejecutó la app en `http://127.0.0.1:8771` | Cumple localmente |
 | Manejar entradas inválidas y errores | casos de consulta vacía, rangos inválidos e imagen dañada en la matriz | Cumple localmente |
 | Explicar limitaciones y plan alternativo | Sección Limitaciones de `README.md`; la evidencia visual/video debe agregarse por el equipo | Parcial |
 | Mantener repositorio privado con acceso del docente | El repositorio `zira28-ux/Codigo3` se observó público al revisar | Pendiente en configuración de GitHub |
@@ -21,12 +21,12 @@ Revisión local realizada el 10 de diciembre de 2026 con la guía detallada del 
 
 ## Pruebas locales
 
-- `python -m unittest discover -s tests -v`: 2 pruebas aprobadas.
+- Desde un clon y entorno virtual nuevos: `pip install -r requirements.txt` y `python -m unittest discover -s tests -v`; 2 pruebas aprobadas.
 - Dentro de la matriz: 10 casos funcionales (S1/S2/S3), incluyendo valores límite y archivo de imagen dañado.
 - Se comprobó que la sesión conserva como máximo las 10 partidas más recientes y que S2 usa esos datos en su resumen.
-- La interfaz se abrió en Edge; se comprobó el registro/diagnóstico de una partida y el resumen S2 personalizado.
+- La interfaz del clon se abrió en Edge; S1 registró una partida, clasificó `requiere_ajuste_tactico` y mostró la comparativa; S2 identificó `analizar_rendimiento` y mostró el resumen personalizado.
 - La carga de archivo S3 desde el diálogo visible del navegador no se verificó: Edge bloqueó el acceso a archivos locales para la extensión. La carga se cubrió con AppTest, incluidos los errores de imagen.
-- El servidor local usa `http://127.0.0.1:8765` y se deja activo para revisión.
+- El servidor local iniciado desde el clon y su entorno nuevo usa `http://127.0.0.1:8771` y se deja activo para revisión.
 - La prueba web al enlace previamente anotado de Streamlit Cloud devolvió HTTP 404.
 
 ## Cierre requerido antes de afirmar cumplimiento total

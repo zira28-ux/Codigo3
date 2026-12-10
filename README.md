@@ -44,9 +44,11 @@ Los datos fueron preparados y etiquetados por Yoali. Los conjuntos tabulares de 
 
 ## Cómo se instala y ejecuta
 
-Se requiere Python 3.10 o posterior.
+Se requiere Python 3.10 o posterior. Para reproducirlo desde una copia nueva:
 
 ```bash
+git clone https://github.com/zira28-ux/Codigo3.git
+cd Codigo3
 pip install -r requirements.txt
 streamlit run app.py
 ```
@@ -61,6 +63,12 @@ Abre `http://localhost:8501`. En la pestaña S1 se pueden registrar hasta 10 par
 ## Pruebas
 
 La matriz completa está en `datos/pruebas.csv`. Los 10 casos se ejecutaron en local con Streamlit `AppTest`; se comprobaron las salidas S1/S2/S3 según aplicaban, el aviso ante pregunta vacía, la validación de métricas fuera de rango y el error controlado ante una imagen dañada. Resultado: **10 de 10 casos aprobados**. También se verificó que el registro conserve las 10 partidas más recientes y que S2 genere un resumen a partir de ellas.
+
+Para volver a correr la suite automatizada después de instalar las dependencias:
+
+```bash
+python -m unittest discover -s tests -v
+```
 
 | # | Tipo | Caso | Resultado esperado | Resultado obtenido | ¿Pasó? |
 |---:|---|---|---|---|---|
