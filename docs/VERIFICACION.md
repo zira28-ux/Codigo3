@@ -6,7 +6,7 @@ Revisión local realizada el 10 de diciembre de 2026 con la guía detallada del 
 
 | Requisito | Evidencia local | Estado |
 |---|---|---|
-| Elegir uno de los cuatro proyectos y definir problema, usuario y MVP | GameSense, problema, usuario objetivo y alcance descritos en `README.md` | Cumple |
+| Elegir uno de los cuatro proyectos y definir problema, usuario y MVP | GameSense, una de las opciones indicadas en la actividad; problema, usuario objetivo y alcance descritos en `README.md`. La plantilla de mantenimiento se identifica solo como ejemplo técnico, no como proyecto elegido. | Cumple |
 | Documentar datos y procedencia | `datos/README_datos.md` y diccionario en `README.md`; fuentes simuladas identificadas | Cumple con limitación documentada |
 | Probar los submódulos S1, S2 y S3 | `datos/pruebas.csv`, `tests/test_app_matrix.py`; 10/10 casos y 30/30 imágenes S3 apartadas aprobados | Cumple localmente; S3 usa mockups sintéticos |
 | Reunir ejemplos y reservar validación | 30 referencias por clase en `datos/capturas_ejemplo/` y 10 imágenes independientes por clase en `datos/capturas_validacion/` | Cumple el mínimo numérico; falta reemplazar mockups por capturas reales |

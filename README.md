@@ -3,6 +3,8 @@
 **Proyecto Integrador del Módulo II · CECyTEM Plantel 33 Capula**  
 **Proyecto elegido:** GameSense (videojuegos) · **Aplicación:** codigo 3
 
+La actividad presenta cuatro opciones de proyecto integrador: GameSense, Catrina IA, MoodBeat y FutbolIA. El equipo eligió **GameSense**. La plantilla de mantenimiento descargada junto con la guía se usa únicamente como ejemplo técnico de estructura; no es el proyecto integrador que se entrega.
+
 ## El problema
 
 Nuestro sistema ayuda a jugadores de videojuegos Battle Royale (Free Fire, PUBG Mobile y similares) a entender su rendimiento y decidir qué mejorar, a partir de las estadísticas de sus partidas, preguntas en español y capturas de pantalla, entregando una evaluación, recomendaciones y una clasificación visual. Hoy suelen revisar cada partida por separado, sin identificar patrones entre sus resultados.
