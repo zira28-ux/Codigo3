@@ -2,9 +2,13 @@
 
 import ast
 import csv
+import copy
+import os
 import unittest
 from pathlib import Path
 
+import numpy as np
+from PIL import Image
 from streamlit.testing.v1 import AppTest
 
 
@@ -30,12 +34,55 @@ def load_validation_function():
     return namespace["validar_entrada_partida"]
 
 
+def load_vision_functions():
+    """Load S3 image functions without executing the complete Streamlit UI."""
+    names = {"extraer_histograma_rgb", "clasificar_imagen", "cargar_referencias_vision"}
+    tree = ast.parse(APP_PATH.read_text(encoding="utf-8"))
+    functions = [
+        copy.deepcopy(node) for node in tree.body
+        if isinstance(node, ast.FunctionDef) and node.name in names
+    ]
+    if {node.name for node in functions} != names:
+        raise AssertionError("No se encontraron todas las funciones principales de S3")
+    for function in functions:
+        function.decorator_list = []
+    module = ast.Module(body=functions, type_ignores=[])
+    namespace = {"np": np, "os": os, "Image": Image}
+    exec(compile(module, str(APP_PATH), "exec"), namespace)
+    return namespace
+
+
 class AppMatrixTests(unittest.TestCase):
     def run_app(self):
         # The first app run imports the ML/NLP stack and can be slower on a clean clone.
         app = AppTest.from_file(str(APP_PATH), default_timeout=120).run()
         self.assertFalse(app.exception, [item.value for item in app.exception])
         return app
+
+    def test_vision_references_meet_floor_and_holdout_classifies(self):
+        vision = load_vision_functions()
+        references = vision["cargar_referencias_vision"]()
+        expected_classes = {
+            "victoria_booyah",
+            "eliminacion_derrota",
+            "inventario_loot",
+        }
+        self.assertEqual(set(references), expected_classes)
+
+        tested = 0
+        for category in sorted(expected_classes):
+            images = sorted((ROOT / "datos" / "capturas_ejemplo" / category).glob("*.png"))
+            holdout = sorted((ROOT / "datos" / "capturas_validacion" / category).glob("*.png"))
+            with self.subTest(category=category):
+                self.assertGreaterEqual(len(images), 30)
+                self.assertEqual(len(holdout), 10)
+                for image_path in holdout:
+                    with Image.open(image_path) as image:
+                        prediction, similarity = vision["clasificar_imagen"](image, references)
+                    self.assertEqual(category, prediction, image_path.name)
+                    self.assertGreaterEqual(similarity, 0.0, image_path.name)
+                    tested += 1
+        print(f"VISION_HOLDOUT|{tested}/30|PASS")
 
     def test_all_ten_documented_cases(self):
         validator = load_validation_function()
