@@ -32,7 +32,8 @@ def load_validation_function():
 
 class AppMatrixTests(unittest.TestCase):
     def run_app(self):
-        app = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
+        # The first app run imports the ML/NLP stack and can be slower on a clean clone.
+        app = AppTest.from_file(str(APP_PATH), default_timeout=120).run()
         self.assertFalse(app.exception, [item.value for item in app.exception])
         return app
 
