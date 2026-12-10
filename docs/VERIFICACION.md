@@ -14,7 +14,7 @@ Revisión local realizada el 10 de diciembre de 2026 con la guía detallada del 
 | Explicar limitaciones y plan alternativo | Sección Limitaciones de `README.md`; la evidencia visual/video debe agregarse por el equipo | Parcial |
 | Mantener repositorio privado con acceso del docente | El repositorio `zira28-ux/Codigo3` se observó público al revisar | Pendiente en configuración de GitHub |
 | Mostrar historial de contribuciones durante al menos tres días | El remoto estaba vacío y el checkout no tenía historial Git | Pendiente; no se puede reconstruir retrospectivamente |
-| Publicar y verificar el enlace de Streamlit Cloud | El README conserva la URL registrada, pero no se confirmó que la versión actual esté publicada | Pendiente de verificación |
+| Publicar y verificar el enlace de Streamlit Cloud | La URL registrada `https://gamesense-338-yoali.streamlit.app` respondió HTTP 404 el 10 de diciembre de 2026 | Pendiente: publicar o reparar el despliegue |
 | Ensayar dos veces la demostración de máximo cinco minutos | No existe evidencia de los ensayos en este entorno | Pendiente del equipo |
 | Entregar el enlace en Moodle | No se registró la entrega | Pendiente del equipo |
 | No publicar secretos | Revisión del contenido rastreado sin claves conocidas; secretos locales están excluidos por `.gitignore` | Cumple con la revisión local |
@@ -27,6 +27,7 @@ Revisión local realizada el 10 de diciembre de 2026 con la guía detallada del 
 - La interfaz se abrió en Edge; se comprobó el registro/diagnóstico de una partida y el resumen S2 personalizado.
 - La carga de archivo S3 desde el diálogo visible del navegador no se verificó: Edge bloqueó el acceso a archivos locales para la extensión. La carga se cubrió con AppTest, incluidos los errores de imagen.
 - El servidor local usa `http://127.0.0.1:8765` y se deja activo para revisión.
+- La prueba web al enlace previamente anotado de Streamlit Cloud devolvió HTTP 404.
 
 ## Cierre requerido antes de afirmar cumplimiento total
 

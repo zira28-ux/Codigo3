@@ -56,7 +56,7 @@ Abre `http://localhost:8501`. En la pestaña S1 se pueden registrar hasta 10 par
 ## Enlaces
 
 - **Repositorio:** [zira28-ux/Codigo3](https://github.com/zira28-ux/Codigo3)
-- **App publicada:** [gamesense-338-yoali.streamlit.app](https://gamesense-338-yoali.streamlit.app) — enlace registrado previamente; falta confirmar que el despliegue corresponda a esta versión y esté disponible.
+- **App publicada:** El enlace registrado anteriormente ([gamesense-338-yoali.streamlit.app](https://gamesense-338-yoali.streamlit.app)) responde **404** al verificarlo el 10 de diciembre de 2026. Es necesario publicar o reparar el despliegue antes de entregar un enlace funcional.
 
 ## Pruebas
 
