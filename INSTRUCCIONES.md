@@ -8,14 +8,22 @@
 
 ## Ejecutar en local
 
-Abre una terminal en la carpeta raíz, donde están `app.py` y `requirements.txt`, y ejecuta:
+Clona el repositorio y abre una terminal en la carpeta raíz, donde están `app.py` y `requirements.txt`:
 
 ```bash
+git clone https://github.com/zira28-ux/Codigo3.git
+cd Codigo3
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
 Después abre `http://localhost:8501`.
+
+Para ejecutar las pruebas automatizadas desde esa misma copia:
+
+```bash
+python -m unittest discover -s tests -v
+```
 
 ## Recorrido de demostración
 

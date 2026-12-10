@@ -21,10 +21,15 @@ Este directorio contiene los conjuntos de datos utilizados por los tres submódu
   - `consulta`: Pregunta en español escrita en minúsculas y sin signos especiales.
   - `intencion`: Categoría de intención (`analizar_rendimiento`, `recomendacion_tactica`, `consulta_pantalla_hud`).
 
-## 3. `catalogo_pantallas.csv` y `capturas_ejemplo/` (Submódulo S3: Visión Artificial)
-- **Origen:** Catálogo descriptivo y 12 capturas de referencia (4 por clase) generadas con paletas representativas de HUD de juego (`victoria_booyah`, `eliminacion_derrota`, `inventario_loot`).
+## 3. `catalogo_pantallas.csv`, `capturas_ejemplo/` y `capturas_validacion/` (Submódulo S3: Visión Artificial)
+- **Origen:** Mockups originales de HUD, generados de forma determinista por `scripts/generar_capturas_sinteticas.py`; no son capturas de juegos comerciales ni fotos reales.
+- **Referencias:** 90 imágenes (`capturas_ejemplo/`), 30 por clase; estas sí construyen el perfil de color usado por la app.
+- **Validación apartada:** 30 imágenes (`capturas_validacion/`), 10 por clase; sus semillas son distintas y la app no las carga al clasificar.
+- **Resultado:** 30/30 imágenes apartadas se clasificaron en su clase. Esto solo mide generalización entre mockups del mismo generador, no a capturas reales.
+- **Clases:** `victoria_booyah`, `eliminacion_derrota`, `inventario_loot`.
 - **Columnas del catálogo:** `pantalla` (clase), `descripcion` (qué representa), `patron_detectado` (interpretación) y `accion_recomendada` (siguiente paso sugerido).
 - **Ejemplo:** `victoria_booyah` representa la pantalla de primer lugar; recomienda conservar la ruta de caída como referencia.
+- Para regenerar los archivos sintéticos, ejecuta `python scripts/generar_capturas_sinteticas.py`.
 
 ## 4. `pruebas.csv` (validación de la aplicación)
 - Contiene 10 casos: normales, límite, error y sorpresa.

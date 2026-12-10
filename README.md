@@ -3,6 +3,8 @@
 **Proyecto Integrador del Módulo II · CECyTEM Plantel 33 Capula**  
 **Proyecto elegido:** GameSense (videojuegos) · **Aplicación:** codigo 3
 
+La actividad presenta cuatro opciones de proyecto integrador: GameSense, Catrina IA, MoodBeat y FutbolIA. El equipo eligió **GameSense**. La plantilla de mantenimiento descargada junto con la guía se usa únicamente como ejemplo técnico de estructura; no es el proyecto integrador que se entrega.
+
 ## El problema
 
 Nuestro sistema ayuda a jugadores de videojuegos Battle Royale (Free Fire, PUBG Mobile y similares) a entender su rendimiento y decidir qué mejorar, a partir de las estadísticas de sus partidas, preguntas en español y capturas de pantalla, entregando una evaluación, recomendaciones y una clasificación visual. Hoy suelen revisar cada partida por separado, sin identificar patrones entre sus resultados.
@@ -18,7 +20,7 @@ Nuestro sistema ayuda a jugadores de videojuegos Battle Royale (Free Fire, PUBG 
 2. Registrar hasta 10 partidas durante la sesión y consultar su resumen en lenguaje natural o por voz.
 3. Clasificar una captura del juego como victoria, derrota o inventario.
 
-**Si sobra tiempo:** guardar historiales entre sesiones, leer cifras del HUD con OCR y ampliar las referencias con capturas reales de distintos dispositivos.
+**Si sobra tiempo:** guardar historiales entre sesiones, leer cifras del HUD con OCR y sustituir los mockups sintéticos por capturas reales autorizadas de distintos dispositivos.
 
 ## Los tres submódulos
 
@@ -26,9 +28,9 @@ Nuestro sistema ayuda a jugadores de videojuegos Battle Royale (Free Fire, PUBG 
 |---|---|---|---|
 | **S1 · Machine Learning** | Clasifica el rendimiento de una partida nueva y permite comparar las últimas partidas registradas con el conjunto de referencia. | 100 registros etiquetados; `RandomForestClassifier`; separación estratificada 75/25. | **96.0%** de exactitud en el conjunto de prueba registrado en la bitácora del proyecto. |
 | **S2 · Lenguaje natural y voz** | Clasifica preguntas escritas o transcritas y muestra un diagnóstico o recomendación. | 94 consultas etiquetadas en tres intenciones; TF-IDF + Naive Bayes. La voz se transcribe en español con SpeechRecognition y el servicio de Google. | **87.5%** de exactitud en la prueba registrada en la bitácora del proyecto. |
-| **S3 · Visión artificial** | Clasifica una captura como victoria, derrota o inventario. | 12 imágenes de referencia, cuatro por categoría; histogramas RGB y similitud coseno. | La app muestra la categoría y su similitud con las referencias. |
+| **S3 · Visión artificial** | Clasifica una captura como victoria, derrota o inventario. | 30 referencias por categoría; histogramas RGB y similitud coseno. | **30/30** mockups de validación independientes del conjunto de referencia se clasificaron en su categoría. |
 
-Las exactitudes de S1 y S2 corresponden a la validación guardada del modelo; las pruebas de flujo de esta entrega están separadas en `datos/pruebas.csv` y se reportan abajo. Las capturas de referencia son ejemplos generados con paletas representativas, no capturas reales de partidas.
+Las exactitudes de S1 y S2 corresponden a la validación guardada del modelo; las pruebas de flujo de esta entrega están separadas en `datos/pruebas.csv` y se reportan abajo. S3 usa 30 referencias y 10 imágenes de validación por categoría, todas ilustraciones HUD sintéticas generadas con semillas separadas. El 30/30 mide el desempeño sobre mockups del mismo generador; no estima el desempeño con capturas reales de partidas.
 
 ## Los datos
 
@@ -39,14 +41,17 @@ Los datos fueron preparados y etiquetados por Yoali. Los conjuntos tabulares de 
 | `datos/partidas.csv`: `id_partida`, `mapa`, `eliminaciones`, `posicion_final`, `tiempo_supervivencia_min`, `dano_total`, `precision_disparo`, `nivel_desempeno` | Partidas y etiqueta de rendimiento para S1. Hay 100 filas: 35 de alto rendimiento, 35 de ajuste táctico y 30 de riesgo temprano. | `P001`, `Bermuda`, 8 eliminaciones, posición 1, 18 min, 2100 de daño, 0.45 de precisión. | Datos simulados realistas y etiquetados por el equipo. |
 | `datos/consultas.csv`: `consulta`, `intencion` | Preguntas de jugador y su intención para S2. Hay 94 filas: 32 de análisis, 32 tácticas y 30 sobre capturas. | `que debo mejorar para sobrevivir mas tiempo` → `recomendacion_tactica`. | Preguntas redactadas y etiquetadas por el equipo. |
 | `datos/catalogo_pantallas.csv`: `pantalla`, `descripcion`, `patron_detectado`, `accion_recomendada` | Significado de cada clase visual y orientación para interpretarla. | `victoria_booyah` → registrar como referencia positiva y replicar la ruta de caída. | Catálogo descriptivo elaborado por el equipo. |
-| `datos/capturas_ejemplo/<categoria>/*.png` | Imágenes de referencia que usa S3: victoria, derrota e inventario; cuatro por clase. | `datos/capturas_ejemplo/inventario_loot/inventario_loot_1.png`. | Imágenes de ejemplo generadas con paletas HUD representativas. |
+| `datos/capturas_ejemplo/<categoria>/*.png` | 90 imágenes de referencia que usa S3: 30 por categoría. | `datos/capturas_ejemplo/inventario_loot/inventario_loot_1.png`. | Mockups HUD sintéticos; se generan con `scripts/generar_capturas_sinteticas.py`. |
+| `datos/capturas_validacion/<categoria>/*.png` | 30 imágenes de validación apartadas: 10 por categoría, no cargadas por la app. | `datos/capturas_validacion/victoria_booyah/victoria_booyah_validacion_01.png`. | Mockups HUD sintéticos con semillas separadas de las referencias. |
 | `datos/pruebas.csv` | Casos definidos antes de ejecutar la matriz; cubren S1, S2, S3, límites, errores y sorpresas. | Métricas de una partida + una consulta + la clase de imagen esperada. | Casos de prueba del equipo. |
 
 ## Cómo se instala y ejecuta
 
-Se requiere Python 3.10 o posterior.
+Se requiere Python 3.10 o posterior. Para reproducirlo desde una copia nueva:
 
 ```bash
+git clone https://github.com/zira28-ux/Codigo3.git
+cd Codigo3
 pip install -r requirements.txt
 streamlit run app.py
 ```
@@ -56,11 +61,17 @@ Abre `http://localhost:8501`. En la pestaña S1 se pueden registrar hasta 10 par
 ## Enlaces
 
 - **Repositorio:** [zira28-ux/Codigo3](https://github.com/zira28-ux/Codigo3)
-- **App publicada:** [gamesense-338-yoali.streamlit.app](https://gamesense-338-yoali.streamlit.app) — enlace registrado previamente; falta confirmar que el despliegue corresponda a esta versión y esté disponible.
+- **App publicada:** [gamesense-338-yoali.streamlit.app](https://gamesense-338-yoali.streamlit.app). El 10 de diciembre de 2026 se redeplegó desde `main` (`app.py`) y se comprobó en navegador que abre, registra y analiza una partida S1, y clasifica una consulta S2 con resumen de sesión. La carga visual S3 está cubierta con AppTest; no se completó una carga desde el selector del navegador.
 
 ## Pruebas
 
-La matriz completa está en `datos/pruebas.csv`. Los 10 casos se ejecutaron en local con Streamlit `AppTest`; se comprobaron las salidas S1/S2/S3 según aplicaban, el aviso ante pregunta vacía, la validación de métricas fuera de rango y el error controlado ante una imagen dañada. Resultado: **10 de 10 casos aprobados**. También se verificó que el registro conserve las 10 partidas más recientes y que S2 genere un resumen a partir de ellas.
+La matriz completa está en `datos/pruebas.csv`. La suite local tiene **4 pruebas automatizadas**; los 10 casos se ejecutaron con Streamlit `AppTest` y cubren S1/S2/S3 según aplican, pregunta vacía, métricas inválidas e imagen dañada: **10 de 10 casos aprobados**. Además, S3 clasificó correctamente **30 de 30** mockups apartados de validación, y el recorrido de demo pasa con una partida, pregunta e imagen no vistas. También se comprobó que el registro conserve las 10 partidas más recientes y que S2 genere un resumen a partir de ellas.
+
+Para volver a correr la suite automatizada después de instalar las dependencias:
+
+```bash
+python -m unittest discover -s tests -v
+```
 
 | # | Tipo | Caso | Resultado esperado | Resultado obtenido | ¿Pasó? |
 |---:|---|---|---|---|---|
@@ -75,22 +86,37 @@ La matriz completa está en `datos/pruebas.csv`. Los 10 casos se ejecutaron en l
 | 9 | Normal | Métricas nuevas, pregunta de análisis y captura de victoria | `alto_rendimiento`, `analizar_rendimiento`, `victoria_booyah` | Mismos resultados; sin excepción | Sí |
 | 10 | Sorpresa | Zona concurrida, métricas nuevas y captura de inventario | `requiere_ajuste_tactico`, `recomendacion_tactica`, `inventario_loot` | Mismos resultados; sin excepción | Sí |
 
+## Guion de demostración
+
+El recorrido cronometrado de cinco minutos usa entradas S1 y S2 que no aparecen en sus conjuntos y una imagen S3 del holdout. El guion y el registro para anotar los dos ensayos reales están en [docs/guion-demo.md](docs/guion-demo.md); las casillas de ensayo siguen pendientes.
+
 ## Limitaciones
 
 - S1 y S2 usan conjuntos pequeños y simulados; el resultado puede no representar partidas o formas de hablar de todos los jugadores.
+- S3 se validó con mockups HUD sintéticos del mismo generador y no con capturas reales de juego; la cifra 30/30 no demuestra generalización a imágenes comerciales.
 - El registro de las últimas 10 partidas vive solo en la sesión del navegador y no se conserva después de recargar o cerrar la app.
 - S3 compara colores mediante histogramas y similitud coseno; cambios de iluminación, resolución o composición pueden causar confusiones. No es una CNN ni extrae texto del HUD.
 - La transcripción de voz depende de internet, audio claro y los formatos admitidos por el navegador; si falla, se puede escribir la pregunta.
 
 ## Equipo
 
-- **Yoali** — datos, etiquetado, modelos S1/S2/S3, interfaz, pruebas y documentación. CECyTEM Plantel 33 Capula, Grupo 338.
+- **Kimberli**
+- **Yoali** — datos, etiquetado, modelos S1/S2/S3, interfaz, pruebas y documentación.
+- **Yareli**
+- **Daniela**
+
+CECyTEM Plantel 33 Capula, Grupo 338. La guía pide que cada integrante pueda explicar cualquier parte del proyecto y participar en la exposición.
 
 ## Pendientes de entrega que dependen de cuentas o evidencia del equipo
 
-- La guía pide un repositorio privado con acceso del docente, commits de todos en al menos tres días, una app publicada verificada, dos ensayos de demo de máximo cinco minutos, evidencia visual o video dentro del repo y registro de entrega en Moodle. El repositorio conectado estaba vacío y público cuando se revisó; este trabajo no puede reconstruir un historial anterior ni registrar el trabajo en Moodle por el equipo. Verifiquen la privacidad y el acceso docente en GitHub, y completen los ensayos y la entrega.
+- La guía pide un repositorio privado con acceso del docente, commits de todos en al menos tres días, dos ensayos de demo de máximo cinco minutos y registro de entrega en Moodle. El repositorio conectado estaba vacío y público cuando se revisó; este trabajo no puede reconstruir un historial anterior ni registrar el trabajo en Moodle por el equipo. Verifiquen privacidad/acceso y completen los ensayos y la entrega. La captura disponible de S2 está en `docs/evidencia/app-local-s2.jpg`.
 
 ## Revisión frente a la guía
 
 La matriz de cumplimiento, resultados locales y pendientes de entrega están en [docs/VERIFICACION.md](docs/VERIFICACION.md).
+
+## Entregables para revisión
+
+- [Informe del Proyecto Integrador en PDF](output/pdf/Informe_GameSense_Grupo_338.pdf)
+- [Paquete completo listo para copiar a una memoria USB](output/pdf/Entrega_GameSense_Grupo_338_USB.zip)
 
