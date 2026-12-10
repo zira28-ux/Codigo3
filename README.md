@@ -100,7 +100,12 @@ El recorrido cronometrado de cinco minutos usa entradas S1 y S2 que no aparecen 
 
 ## Equipo
 
-- **Yoali** — datos, etiquetado, modelos S1/S2/S3, interfaz, pruebas y documentación. CECyTEM Plantel 33 Capula, Grupo 338.
+- **Kimberli**
+- **Yoali** — datos, etiquetado, modelos S1/S2/S3, interfaz, pruebas y documentación.
+- **Yareli**
+- **Daniela**
+
+CECyTEM Plantel 33 Capula, Grupo 338. La guía pide que cada integrante pueda explicar cualquier parte del proyecto y participar en la exposición.
 
 ## Pendientes de entrega que dependen de cuentas o evidencia del equipo
 
@@ -109,4 +114,9 @@ El recorrido cronometrado de cinco minutos usa entradas S1 y S2 que no aparecen 
 ## Revisión frente a la guía
 
 La matriz de cumplimiento, resultados locales y pendientes de entrega están en [docs/VERIFICACION.md](docs/VERIFICACION.md).
+
+## Entregables para revisión
+
+- [Informe del Proyecto Integrador en PDF](output/pdf/Informe_GameSense_Grupo_338.pdf)
+- [Paquete completo listo para copiar a una memoria USB](output/pdf/Entrega_GameSense_Grupo_338_USB.zip)
 
